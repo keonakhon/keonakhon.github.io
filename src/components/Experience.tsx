@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Briefcase, Calendar, MapPin, Building, Award } from "lucide-react";
+import { Calendar, MapPin, Building, Award } from "lucide-react";
 
 type ExperienceItem = {
   company: string;
