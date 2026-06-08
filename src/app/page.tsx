@@ -2,6 +2,7 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Featured from "@/components/Featured";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
 import Education from "@/components/Education";
@@ -23,6 +24,7 @@ export default function Home() {
       <main className="flex flex-col w-full relative z-10">
         <Hero />
         <About />
+        <Featured />
         <Skills />
         <Experience />
         <Education />
