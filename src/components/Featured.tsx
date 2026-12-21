@@ -5,62 +5,55 @@ import { Award, ExternalLink, Heart } from "lucide-react";
 
 export default function Featured() {
   return (
-    <section id="featured" className="py-24 bg-brand-darker/20 relative">
-      {/* Background glow effects */}
-      <div className="absolute top-[20%] right-[-10%] w-[350px] h-[350px] bg-brand-accent-purple/5 rounded-full blur-[90px] pointer-events-none" />
-      <div className="absolute bottom-[20%] left-[-10%] w-[350px] h-[350px] bg-brand-accent/5 rounded-full blur-[90px] pointer-events-none" />
+    <section id="featured" className="py-24 bg-canvas-deep border-y border-line">
+      <div className="max-w-7xl mx-auto px-6">
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
         {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-16 max-w-2xl">
-          <div className="text-xs font-mono text-brand-accent uppercase tracking-widest mb-3 flex items-center gap-2">
-            <span className="w-4 h-[1px] bg-brand-accent" />
-            Recognition & Publications
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        <div className="mb-14 max-w-2xl">
+          <p className="text-xs font-mono text-accent uppercase tracking-widest mb-3">
+            Recognition &amp; Publications
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
             Featured Spotlight
           </h2>
         </div>
 
         {/* Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           {/* Text Description */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-white/5 shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-[150px] h-[150px] bg-gradient-to-bl from-brand-accent-purple/10 to-transparent blur-2xl pointer-events-none" />
-              
+          <div className="lg:col-span-6">
+            <div className="bg-surface p-8 sm:p-10 rounded-xl border border-line">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-brand-accent-purple/10 border border-brand-accent-purple/20 flex items-center justify-center text-brand-accent-purple">
+                <div className="w-12 h-12 rounded-lg bg-canvas border border-line flex items-center justify-center text-accent">
                   <Award size={24} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white">Viral Tech Article</h3>
-                  <p className="text-xs text-slate-400 font-mono">Shared by dev.to Official</p>
+                  <h3 className="text-xl font-bold text-ink">Viral Tech Article</h3>
+                  <p className="text-xs text-muted font-mono">Shared by dev.to Official</p>
                 </div>
               </div>
 
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
-                In 2023, my technical writing was officially recognized and shared by the global developer platform **DEV.to** on their official social accounts.
+              <p className="text-copy text-base sm:text-lg leading-relaxed mb-6">
+                In 2023, my technical writing was officially recognized and shared by the global developer platform <strong className="text-ink">DEV.to</strong> on their official social accounts.
               </p>
-              
-              <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
-                The article generated massive engagement within the global tech community, gaining **over 600 reactions** and initiating deep architectural discussions among developers worldwide.
+
+              <p className="text-copy text-sm sm:text-base leading-relaxed mb-8">
+                The article generated massive engagement within the global tech community, gaining <strong className="text-ink">over 600 reactions</strong> and initiating deep architectural discussions among developers worldwide.
               </p>
 
               {/* Stats highlights */}
-              <div className="flex items-center gap-6 border-t border-white/5 pt-6">
+              <div className="flex flex-wrap items-center gap-6 border-t border-line pt-6">
                 <div className="flex items-center gap-2">
-                  <Heart size={20} className="text-rose-500 fill-rose-500/10" />
-                  <span className="text-white font-bold font-mono text-lg">600+ Reactions</span>
+                  <Heart size={20} className="text-highlight" />
+                  <span className="text-ink font-bold font-mono text-lg">600+ Reactions</span>
                 </div>
-                <div className="h-4 w-[1px] bg-white/10" />
+                <div className="h-4 w-px bg-line" />
                 <a
                   href="https://www.facebook.com/thepracticaldev/posts/pfbid0hekhVoJKuA3f6B32jW6UE9kWPh42Smiit9m9dHHGqLQiWcc65no376j2BdApT98Cl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-xs font-mono text-brand-accent hover:text-white transition-colors"
+                  className="flex items-center gap-1 min-h-11 text-xs font-mono text-accent hover:text-accent-hover transition-colors"
                 >
                   <span>View original post</span>
                   <ExternalLink size={12} />
@@ -71,13 +64,11 @@ export default function Featured() {
 
           {/* IFrame Embed Card */}
           <div className="lg:col-span-6 flex justify-center">
-            <div className="relative w-full max-w-[500px] rounded-3xl overflow-hidden glass-panel border border-white/10 shadow-2xl p-4 flex justify-center bg-white/5">
-              {/* Outer glow ring */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-brand-accent/0 to-brand-accent/5 pointer-events-none" />
-              
-              <div className="w-full flex justify-center overflow-x-auto rounded-2xl bg-white">
+            <div className="w-full max-w-[500px] rounded-xl border border-line bg-surface p-4 flex justify-center">
+              <div className="w-full flex justify-center overflow-x-auto rounded-lg bg-white">
                 <iframe
                   src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fthepracticaldev%2Fposts%2Fpfbid0hekhVoJKuA3f6B32jW6UE9kWPh42Smiit9m9dHHGqLQiWcc65no376j2BdApT98Cl&show_text=true&width=500"
+                  title="DEV.to Facebook post featuring the article"
                   width="100%"
                   height="513"
                   style={{ border: "none", overflow: "hidden", minWidth: "320px", maxWidth: "500px" }}

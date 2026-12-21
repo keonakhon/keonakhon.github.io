@@ -17,6 +17,17 @@ type ExperienceItem = {
 export default function Experience() {
   const experiences: ExperienceItem[] = [
     {
+      company: "Anousith Express",
+      location: "Laos - Express Delivery",
+      role: "Software Developer",
+      period: "Jun 2026 - Present",
+      type: "Full-Time",
+      points: [
+        "Leading backend development for the company's Point-of-Sale (POS) and E-commerce platforms.",
+      ],
+      techTags: ["Backend Development", "POS Systems", "E-commerce", "System Architecture", "Team Leadership"],
+    },
+    {
       company: "Magic Tech Solution",
       location: "Thailand (Remote) - Software House",
       role: "Software Developer",
@@ -88,125 +99,102 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-24 bg-brand-darker/20 relative">
-      {/* Background glow effects */}
-      <div className="absolute top-[20%] right-[-10%] w-[350px] h-[350px] bg-brand-accent/5 rounded-full blur-[90px] pointer-events-none" />
-      <div className="absolute bottom-[30%] left-[-10%] w-[350px] h-[350px] bg-brand-accent-purple/5 rounded-full blur-[90px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+    <section id="experience" className="py-24 bg-canvas-deep border-y border-line">
+      <div className="max-w-5xl mx-auto px-6">
         
         {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-20 max-w-2xl">
-          <div className="text-xs font-mono text-brand-accent uppercase tracking-widest mb-3 flex items-center gap-2">
-            <span className="w-4 h-[1px] bg-brand-accent" />
+        <div className="mb-14 max-w-2xl">
+          <p className="text-xs font-mono text-accent uppercase tracking-widest mb-3">
             Career Journey
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
             Professional Experience
           </h2>
         </div>
 
-        {/* Timeline container */}
-        <div className="relative timeline-line">
-          {experiences.map((exp, index) => {
-            const isEven = index % 2 === 0;
-            return (
-              <div
-                key={index}
-                className={`relative mb-16 md:mb-20 flex flex-col md:flex-row ${
-                  isEven ? "md:justify-start" : "md:justify-end"
-                } items-start w-full animate-fade-in`}
-              >
-                {/* Timeline center node indicator */}
-                <div className="absolute left-[16px] md:left-1/2 transform -translate-x-[9px] md:-translate-x-1/2 w-[20px] h-[20px] rounded-full border-[3px] border-brand-accent bg-brand-darker z-20 flex items-center justify-center">
-                  <span className="w-2.5 h-2.5 rounded-full bg-brand-accent" />
+        {/* Timeline */}
+        <ol className="relative border-l border-line ml-2">
+          {experiences.map((exp, index) => (
+            <li key={index} className="relative pl-8 sm:pl-10 pb-12 last:pb-0">
+              {/* Timeline node */}
+              <span
+                className={`absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full border-2 ${
+                  index === 0 ? "bg-accent border-accent" : "bg-canvas-deep border-line-strong"
+                }`}
+              />
+
+              <div className="bg-surface p-6 sm:p-8 rounded-xl border border-line">
+                {/* Header: Period & Type */}
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span className="inline-flex items-center gap-1.5 text-copy text-xs font-mono">
+                    <Calendar size={12} className="text-accent" />
+                    {exp.period}
+                  </span>
+                  <span className="px-2 py-0.5 rounded border border-line text-muted text-xs font-mono">
+                    {exp.type}
+                  </span>
                 </div>
 
-                {/* Card wrapper */}
-                <div
-                  className={`w-full md:w-[calc(50%-32px)] pl-10 md:pl-0 ${
-                    isEven ? "md:pr-10" : "md:pl-10"
-                  }`}
-                >
-                  <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/5 hover:border-brand-accent/25 transition-all duration-300 shadow-xl relative overflow-hidden group">
-                    {/* Glowing card ambient hover light */}
-                    <div className="absolute -inset-[1px] bg-gradient-to-tr from-brand-accent/0 to-brand-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-3xl" />
-                    
-                    {/* Header: Period & Type */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-mono">
-                        <Calendar size={12} className="text-brand-accent" />
-                        {exp.period}
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-md bg-brand-accent/10 border border-brand-accent/20 text-brand-accent text-xs font-mono">
-                        {exp.type}
-                      </span>
-                    </div>
+                {/* Role & Company info */}
+                <h3 className="text-xl font-bold text-ink">
+                  {exp.role}
+                </h3>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted mt-2 mb-5">
+                  <span className="flex items-center gap-1">
+                    <Building size={14} />
+                    {exp.company}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <MapPin size={14} />
+                    {exp.location}
+                  </span>
+                </div>
 
-                    {/* Role & Company info */}
-                    <h3 className="text-xl font-bold text-white group-hover:text-brand-accent transition-colors duration-300">
-                      {exp.role}
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate-400 mt-2 mb-5">
-                      <span className="flex items-center gap-1">
-                        <Building size={14} />
-                        {exp.company}
-                      </span>
-                      <span className="text-slate-600 hidden sm:inline">•</span>
-                      <span className="flex items-center gap-1">
-                        <MapPin size={14} />
-                        {exp.location}
-                      </span>
-                    </div>
+                {/* Core Duties */}
+                <ul className="space-y-3 mb-6">
+                  {exp.points.map((point, ptIdx) => (
+                    <li key={ptIdx} className="text-sm sm:text-base text-copy leading-relaxed flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2.5 flex-shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                    {/* Core Duties */}
-                    <ul className="space-y-3 mb-6">
-                      {exp.points.map((point, ptIdx) => (
-                        <li key={ptIdx} className="text-sm sm:text-base text-slate-300 leading-relaxed flex items-start gap-2.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-accent/60 mt-2 flex-shrink-0" />
-                          <span>{point}</span>
+                {/* Key Accomplishments */}
+                {exp.accomplishments && (
+                  <div className="border-t border-line pt-4 mb-6">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Award size={16} className="text-accent" />
+                      <h4 className="text-xs font-mono uppercase tracking-wider text-muted font-semibold">
+                        Key Accomplishments
+                      </h4>
+                    </div>
+                    <ul className="space-y-2">
+                      {exp.accomplishments.map((acc, accIdx) => (
+                        <li key={accIdx} className="text-sm text-copy leading-relaxed flex items-start gap-2">
+                          <span className="w-1 h-1 rounded-full bg-highlight mt-2.5 flex-shrink-0" />
+                          <span>{acc}</span>
                         </li>
                       ))}
                     </ul>
-
-                    {/* Key Accomplishments */}
-                    {exp.accomplishments && (
-                      <div className="border-t border-white/5 pt-4 mb-6">
-                        <div className="flex items-center gap-2 mb-3">
-                          <Award size={16} className="text-brand-accent" />
-                          <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
-                            Key Accomplishments
-                          </h4>
-                        </div>
-                        <ul className="space-y-2">
-                          {exp.accomplishments.map((acc, accIdx) => (
-                            <li key={accIdx} className="text-sm text-slate-300 leading-relaxed flex items-start gap-2">
-                              <span className="w-1 h-1 rounded-full bg-brand-accent-purple/80 mt-2 flex-shrink-0" />
-                              <span>{acc}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {/* Tech Badges */}
-                    <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
-                      {exp.techTags.map((tech, techIdx) => (
-                        <span
-                          key={techIdx}
-                          className="px-2 py-1 rounded bg-white/5 border border-white/5 text-slate-400 text-xs font-mono"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
                   </div>
+                )}
+
+                {/* Tech Badges */}
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-line">
+                  {exp.techTags.map((tech, techIdx) => (
+                    <span
+                      key={techIdx}
+                      className="px-2 py-1 rounded bg-canvas border border-line text-copy text-xs font-mono"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ol>
 
       </div>
     </section>

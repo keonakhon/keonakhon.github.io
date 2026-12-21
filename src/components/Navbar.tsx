@@ -14,7 +14,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 20);
 
       // Simple active section detection
-      const sections = ["hero", "about", "featured", "skills", "experience", "education", "contact"];
+      const sections = ["hero", "about", "featured", "projects", "skills", "experience", "education", "contact"];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -38,6 +38,7 @@ export default function Navbar() {
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
     { id: "featured", label: "Featured" },
+    { id: "projects", label: "Projects" },
     { id: "skills", label: "Skills" },
     { id: "experience", label: "Experience" },
     { id: "education", label: "Education" },
@@ -66,7 +67,7 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-brand-darker/80 backdrop-blur-md border-b border-white/5 py-4 shadow-lg"
+          ? "bg-canvas-deep border-b border-line py-4"
           : "bg-transparent py-6"
       }`}
     >
@@ -74,38 +75,38 @@ export default function Navbar() {
         <a
           href="#hero"
           onClick={(e) => handleNavClick(e, "hero")}
-          className="text-xl font-bold tracking-tight text-white flex items-center gap-2 group"
+          className="text-xl font-bold tracking-tight text-ink flex items-center gap-2"
         >
-          <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-accent to-brand-accent-purple flex items-center justify-center text-sm text-white font-mono group-hover:scale-105 transition-transform duration-300">
+          <span className="w-8 h-8 rounded-md bg-accent flex items-center justify-center text-sm text-on-accent font-mono">
             KK
           </span>
           <span className="hidden sm:inline font-sans font-semibold tracking-wide">
-            Keonakhon<span className="text-brand-accent">.</span>
+            Keonakhon<span className="text-accent">.</span>
           </span>
         </a>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-6 text-sm font-medium text-slate-300">
+          <ul className="flex items-center gap-6 text-sm font-medium text-copy">
             {navLinks.map((link) => (
               <li key={link.id}>
                 <a
                   href={`#${link.id}`}
                   onClick={(e) => handleNavClick(e, link.id)}
-                  className={`hover:text-white transition-colors py-2 relative ${
-                    activeSection === link.id ? "text-white" : ""
+                  className={`hover:text-ink transition-colors py-2 relative ${
+                    activeSection === link.id ? "text-ink" : ""
                   }`}
                 >
                   {link.label}
                   {activeSection === link.id && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-brand-accent to-brand-accent-purple rounded-full animate-fade-in" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent" />
                   )}
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="h-4 w-[1px] bg-white/10" />
+          <div className="h-4 w-px bg-line" />
 
           {/* Social Icons */}
           <div className="flex items-center gap-4">
@@ -113,7 +114,7 @@ export default function Navbar() {
               href="https://github.com/keonakhon"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white transition-colors"
+              className="text-muted hover:text-ink transition-colors"
               aria-label="GitHub"
             >
               <Github size={18} />
@@ -122,7 +123,7 @@ export default function Navbar() {
               href="https://linkedin.com/in/keonakhon"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white transition-colors"
+              className="text-muted hover:text-ink transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin size={18} />
@@ -133,7 +134,7 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-slate-300 hover:text-white transition-colors focus:outline-none"
+          className="md:hidden text-copy hover:text-ink transition-colors"
           aria-label="Toggle menu"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -142,9 +143,9 @@ export default function Navbar() {
 
       {/* Mobile Navigation Panel */}
       {isOpen && (
-        <div className="md:hidden fixed inset-0 top-[65px] bg-brand-dark/95 backdrop-blur-lg z-40 border-t border-white/5 animate-fade-in">
+        <div className="md:hidden fixed inset-0 top-[65px] bg-canvas-deep z-40 border-t border-line">
           <div className="flex flex-col p-6 h-full justify-between">
-            <ul className="flex flex-col gap-6 text-lg font-medium text-slate-300">
+            <ul className="flex flex-col gap-6 text-lg font-medium text-copy">
               {navLinks.map((link) => (
                 <li key={link.id}>
                   <a
@@ -152,8 +153,8 @@ export default function Navbar() {
                     onClick={(e) => handleNavClick(e, link.id)}
                     className={`block py-2 ${
                       activeSection === link.id
-                        ? "text-brand-accent font-semibold border-l-2 border-brand-accent pl-3"
-                        : "hover:text-white pl-3 border-l border-transparent"
+                        ? "text-accent font-semibold border-l-2 border-accent pl-3"
+                        : "hover:text-ink pl-3 border-l-2 border-transparent"
                     } transition-all duration-200`}
                   >
                     {link.label}
@@ -162,14 +163,14 @@ export default function Navbar() {
               ))}
             </ul>
 
-            <div className="border-t border-white/5 pt-6 pb-20">
-              <p className="text-sm text-slate-500 mb-4 font-mono">Connect with me</p>
+            <div className="border-t border-line pt-6 pb-20">
+              <p className="text-sm text-muted mb-4 font-mono">Connect with me</p>
               <div className="flex items-center gap-6">
                 <a
                   href="https://github.com/keonakhon"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm"
+                  className="flex items-center gap-2 text-copy hover:text-ink transition-colors text-sm"
                 >
                   <Github size={20} />
                   <span>GitHub</span>
@@ -178,7 +179,7 @@ export default function Navbar() {
                   href="https://linkedin.com/in/keonakhon"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm"
+                  className="flex items-center gap-2 text-copy hover:text-ink transition-colors text-sm"
                 >
                   <Linkedin size={20} />
                   <span>LinkedIn</span>

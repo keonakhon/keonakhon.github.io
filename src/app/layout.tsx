@@ -55,7 +55,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
-      <body className="bg-brand-dark text-slate-100 min-h-screen selection:bg-brand-accent/30 selection:text-white">
+      <body className="bg-canvas text-ink min-h-screen selection:bg-accent/30 selection:text-ink">
         {children}
       </body>
     </html>
