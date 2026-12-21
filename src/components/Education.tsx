@@ -19,54 +19,48 @@ export default function Education() {
         </div>
 
         {/* Education Card */}
-        <div className="max-w-3xl">
-          <div className="bg-surface p-8 sm:p-10 rounded-xl border border-line">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="bg-surface rounded-xl border border-line grid grid-cols-1 lg:grid-cols-12">
 
-              {/* Institution and icon */}
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-lg bg-canvas border border-line text-accent flex items-center justify-center flex-shrink-0">
-                  <GraduationCap size={28} />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-ink">
-                    Soutsaka College
-                  </h3>
-                  <p className="text-sm text-muted mt-0.5">Vientiane, Lao PDR</p>
-                </div>
+          {/* Institution, date and degree */}
+          <div className="lg:col-span-5 p-8 sm:p-10 border-b lg:border-b-0 lg:border-r border-line">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-14 h-14 rounded-lg bg-canvas border border-line text-accent flex items-center justify-center flex-shrink-0">
+                <GraduationCap size={28} />
               </div>
-
-              {/* Date */}
-              <span className="inline-flex items-center gap-1.5 text-copy text-sm font-mono self-start sm:self-center">
-                <Calendar size={14} className="text-accent" />
-                2012 - 2016
-              </span>
+              <div>
+                <h3 className="text-2xl font-bold text-ink">
+                  Soutsaka College
+                </h3>
+                <p className="text-sm text-muted mt-0.5">Vientiane, Lao PDR</p>
+              </div>
             </div>
 
-            {/* Degree Title */}
-            <div className="mb-6 flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 mb-3">
               <Award size={18} className="text-accent-alt" />
               <h4 className="text-lg sm:text-xl font-semibold text-ink">
                 Bachelor&apos;s Degree in Computer Science
               </h4>
             </div>
 
-            {/* Details */}
-            <div className="border-t border-line pt-6">
-              <div className="flex items-start gap-3">
-                <BookOpen size={16} className="text-accent mt-1 flex-shrink-0" />
-                <div>
-                  <h5 className="text-xs font-mono uppercase tracking-wider text-muted font-semibold mb-2">
-                    Core Coursework &amp; Competencies
-                  </h5>
-                  <p className="text-sm sm:text-base text-copy leading-relaxed">
-                    Focused on fundamental computer science principles including Advanced Programming Models, Algorithms &amp; Data Structures, Database Design (relational schemas, SQL optimization), Computer Networks, and Software Engineering methodologies.
-                  </p>
-                </div>
-              </div>
-            </div>
-
+            <span className="inline-flex items-center gap-1.5 text-copy text-sm font-mono">
+              <Calendar size={14} className="text-accent" />
+              2012 - 2016
+            </span>
           </div>
+
+          {/* Coursework */}
+          <div className="lg:col-span-7 p-8 sm:p-10 flex items-start gap-3">
+            <BookOpen size={16} className="text-accent mt-1 flex-shrink-0" />
+            <div>
+              <h5 className="text-xs font-mono uppercase tracking-wider text-muted font-semibold mb-2">
+                Core Coursework &amp; Competencies
+              </h5>
+              <p className="text-sm sm:text-base text-copy leading-relaxed">
+                Focused on fundamental computer science principles including Advanced Programming Models, Algorithms &amp; Data Structures, Database Design (relational schemas, SQL optimization), Computer Networks, and Software Engineering methodologies.
+              </p>
+            </div>
+          </div>
+
         </div>
 
       </div>

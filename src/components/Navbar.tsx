@@ -14,7 +14,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 20);
 
       // Simple active section detection
-      const sections = ["hero", "about", "featured", "skills", "experience", "education", "contact"];
+      const sections = ["hero", "about", "featured", "projects", "skills", "experience", "education", "contact"];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -38,6 +38,7 @@ export default function Navbar() {
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
     { id: "featured", label: "Featured" },
+    { id: "projects", label: "Projects" },
     { id: "skills", label: "Skills" },
     { id: "experience", label: "Experience" },
     { id: "education", label: "Education" },
