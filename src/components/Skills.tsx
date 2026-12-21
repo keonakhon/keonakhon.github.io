@@ -29,6 +29,7 @@ export default function Skills() {
         "Python",
         "Node.js",
         "Express.js",
+        "Nest.js",
         "Fastify",
         "GraphQL",
         "Apollo Server",
@@ -40,6 +41,7 @@ export default function Skills() {
         "Go",
         "Mongoose",
         "Prisma",
+        "Drizzle",
       ],
     },
     {
@@ -67,6 +69,7 @@ export default function Skills() {
         "Kubernetes",
         "Terraform",
         "Ansible",
+        "Microservices",
       ],
     },
     {
@@ -105,31 +108,26 @@ export default function Skills() {
       : skillCategories.filter((cat) => cat.id === activeTab);
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
-      {/* Decorative glows */}
-      <div className="absolute top-[40%] left-[-10%] w-[300px] h-[300px] bg-brand-accent/5 rounded-full blur-[80px] pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[-5%] w-[350px] h-[350px] bg-brand-accent-purple/5 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+    <section id="skills" className="py-24">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Section Header */}
-        <div className="flex flex-col items-start text-left mb-16 max-w-2xl">
-          <div className="text-xs font-mono text-brand-accent uppercase tracking-widest mb-3 flex items-center gap-2">
-            <span className="w-4 h-[1px] bg-brand-accent" />
+        <div className="mb-14 max-w-2xl">
+          <p className="text-xs font-mono text-accent uppercase tracking-widest mb-3">
             Specialization
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
             Technical Skillset
           </h2>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex flex-wrap gap-2 mb-12 border-b border-white/5 pb-6">
+        <div className="flex flex-wrap gap-2 mb-12 border-b border-line pb-6">
           <button
             onClick={() => setActiveTab("all")}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 border cursor-pointer ${
+            className={`flex items-center gap-2 px-5 min-h-11 rounded-lg text-sm font-medium transition-colors border cursor-pointer ${
               activeTab === "all"
-                ? "bg-brand-accent text-white border-brand-accent shadow-md shadow-brand-accent/15"
-                : "bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border-transparent"
+                ? "bg-accent text-on-accent border-accent"
+                : "bg-surface hover:bg-surface-raised text-copy hover:text-ink border-line"
             }`}
           >
             <Terminal size={16} />
@@ -140,10 +138,10 @@ export default function Skills() {
             <button
               key={category.id}
               onClick={() => setActiveTab(category.id)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 border cursor-pointer ${
+              className={`flex items-center gap-2 px-5 min-h-11 rounded-lg text-sm font-medium transition-colors border cursor-pointer ${
                 activeTab === category.id
-                  ? "bg-brand-accent text-white border-brand-accent shadow-md shadow-brand-accent/15"
-                  : "bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border-transparent"
+                  ? "bg-accent text-on-accent border-accent"
+                  : "bg-surface hover:bg-surface-raised text-copy hover:text-ink border-line"
               }`}
             >
               {category.icon}
@@ -153,18 +151,18 @@ export default function Skills() {
         </div>
 
         {/* Skills Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCategories.map((category) => (
             <div
               key={category.id}
-              className="glass-panel p-8 rounded-3xl border border-white/5 shadow-xl hover:border-brand-accent/20 transition-all duration-300 flex flex-col h-full group"
+              className="bg-surface p-8 rounded-xl border border-line flex flex-col h-full"
             >
               {/* Card Header */}
-              <div className="flex items-center gap-3 mb-6 border-b border-white/5 pb-4">
-                <div className="w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 text-brand-accent flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <div className="flex items-center gap-3 mb-6 border-b border-line pb-4">
+                <div className="w-10 h-10 rounded-lg bg-canvas border border-line text-accent flex items-center justify-center">
                   {category.icon}
                 </div>
-                <h3 className="text-lg font-bold text-white tracking-tight">
+                <h3 className="text-lg font-bold text-ink tracking-tight">
                   {category.name}
                 </h3>
               </div>
@@ -174,7 +172,7 @@ export default function Skills() {
                 {category.skills.map((skill, index) => (
                   <span
                     key={index}
-                    className="inline-flex items-center px-3 py-1.5 rounded-xl bg-white/5 border border-white/5 text-slate-300 hover:text-white hover:bg-white/10 hover:border-white/10 text-xs sm:text-sm font-mono tracking-wide transition-all duration-200"
+                    className="inline-flex items-center px-3 py-1.5 rounded-md bg-canvas border border-line text-copy text-xs sm:text-sm font-mono"
                   >
                     {skill}
                   </span>
